@@ -5269,39 +5269,75 @@ bool CommentScanner::isCommand(const DString &cmdName)
   return (docCmdMap.find(cmdName.str()) != docCmdMap.end());
 }
 
-void CommentScanner::addDeprecatedDocs(Entry *current,const DString &fileName,int line,OutlineParserInterface *parser)
+DString CommentScanner::attributeTextToDocs(const DString &rawDoc,const DString &fileName,int line,OutlineParserInterface *parser)
+{
+  Markdown markdown(fileName,line);
+  DString processedDoc = Config_getBool(MARKDOWN_SUPPORT) ? markdown.process(rawDoc,line) : rawDoc;
+  std::shared_ptr<Entry> docEntry = std::make_shared<Entry>();
+  GuardedSectionStack guards;
+  bool newEntryNeeded = false;
+  Protection prot = Protection::Public;
+  int position=0;
+  parseCommentBlock(parser,
+                    docEntry.get(),
+                    processedDoc,
+                    fileName,
+                    line,
+                    false, // isBrief
+                    false, // isAutoBriefOn
+                    false, // isInbody
+                    prot,
+                    position,
+                    newEntryNeeded,
+                    Config_getBool(MARKDOWN_SUPPORT), // markdownSupport
+                    &guards);
+  return docEntry->doc;
+}
+
+void CommentScanner::addAttributeDocs(Entry *current,const DString &attributes,const DString &fileName,int line,OutlineParserInterface *parser)
+{
+  std::string attr = attributes.str();
+  addDeprecatedDocs(current,attr,fileName,line,parser);
+  addNoDiscardDocs(current,attr,fileName,line,parser);
+}
+
+void CommentScanner::addNoDiscardDocs(Entry *current,const std::string &attr,const DString &fileName,int line,OutlineParserInterface *parser)
+{
+  static reg::Ex nodiscard_re(R"(nodiscard\s*\(\s*\"([^\"]*)\"\s*\))");
+  reg::Match match;
+  if (reg::search(attr,match,nodiscard_re))
+  {
+    DString reason = match[1].str();
+    if (reason.stripWhiteSpace().empty()) return;
+    // parblock keeps following docs out of the paragraph
+    DString rawDoc = "@par nodiscard\n@parblock\n";
+    rawDoc += reason;
+    rawDoc += "\n@endparblock\n";
+    DString docs = attributeTextToDocs(rawDoc,fileName,line,parser);
+    if (docs.empty()) return;
+    if (current->doc.empty())
+    {
+      current->docFile = fileName;
+      current->docLine = line;
+    }
+    else
+    {
+      current->doc += "\n";
+    }
+    current->doc += docs;
+  }
+}
+
+void CommentScanner::addDeprecatedDocs(Entry *current,const std::string &attr,const DString &fileName,int line,OutlineParserInterface *parser)
 {
   static reg::Ex deprecated_re(R"(deprecated\s*(\(\s*\"([^\"]*)\"\s*\))?)");
   reg::Match match;
-  std::string attr = current->attributes.str();
   if (reg::search(attr,match,deprecated_re))
   {
     DString docs;
     if (match.size()==3) // deprecated attribute with documentation
     {
-      Markdown markdown(fileName,line);
-      DString rawDoc = match[2].str();
-      DString processedDoc = Config_getBool(MARKDOWN_SUPPORT) ? markdown.process(rawDoc,line) : rawDoc;
-      std::shared_ptr<Entry> docEntry = std::make_shared<Entry>();
-      GuardedSectionStack guards;
-      bool newEntryNeeded = false;
-      Protection prot = Protection::Public;
-      int position=0;
-      parseCommentBlock(parser,
-                        docEntry.get(),
-                        processedDoc,
-                        fileName,
-                        line,
-                        false, // isBrief
-                        false, // isAutoBriefOn
-                        false, // isInbody
-                        prot,
-                        position,
-                        newEntryNeeded,
-                        Config_getBool(MARKDOWN_SUPPORT), // markdownSupport
-                        &guards);
-      docs = docEntry->doc;
-      //printf("rawDoc='%s' processedDoc='%s' docs='%s'\n",qPrint(rawDoc),qPrint(processedDoc),qPrint(docs));
+      docs = attributeTextToDocs(match[2].str(),fileName,line,parser);
     }
     else // deprecated attribute without documentation
     {

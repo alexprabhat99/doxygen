@@ -116,8 +116,11 @@ class CommentScanner
     void open(Entry *e,const DString &fileName,int line,bool implicit=false);
     void close(Entry *e,const DString &fileName,int line,bool foundInline,bool implicit=false);
     static bool isCommand(const DString &cmdName);
-    void addDeprecatedDocs(Entry *current,const DString &fileName,int line,OutlineParserInterface *parser);
+    void addAttributeDocs(Entry *current,const DString &attributes,const DString &fileName,int line,OutlineParserInterface *parser);
   private:
+    DString attributeTextToDocs(const DString &rawDoc,const DString &fileName,int line,OutlineParserInterface *parser);
+    void addDeprecatedDocs(Entry *current,const std::string &attributes,const DString &fileName,int line,OutlineParserInterface *parser);
+    void addNoDiscardDocs(Entry *current,const std::string &attributes,const DString &fileName,int line,OutlineParserInterface *parser);
     struct Private;
     std::unique_ptr<Private> p;
 };

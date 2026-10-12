@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="" xml:lang="en-US">
+  <compounddef id="struct_error_info" kind="struct" language="C++" prot="public">
+    <compoundname>ErrorInfo</compoundname>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_error_info_1aa49f4954eb5fb32d1137d57773cf11c7" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int ErrorInfo::code</definition>
+        <argsstring/>
+        <name>code</name>
+        <qualifiedname>ErrorInfo::code</qualifiedname>
+        <briefdescription>
+          <para>the error code </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="128_nodiscard_reason.cpp" line="9" column="9" bodyfile="128_nodiscard_reason.cpp" bodystart="9" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+      <para>Type whose values must not be discarded. </para>
+    </briefdescription>
+    <detaileddescription>
+      <para>
+        <simplesect kind="par">
+          <title>nodiscard</title>
+          <para>
+            <parblock>
+              <para>An <ref refid="struct_error_info" kindref="compound">ErrorInfo</ref> must be checked </para>
+            </parblock>
+          </para>
+        </simplesect>
+      </para>
+    </detaileddescription>
+    <location file="128_nodiscard_reason.cpp" line="7" column="1" bodyfile="128_nodiscard_reason.cpp" bodystart="7" bodyend="10"/>
+    <listofallmembers>
+      <member refid="struct_error_info_1aa49f4954eb5fb32d1137d57773cf11c7" prot="public" virt="non-virtual">
+        <scope>ErrorInfo</scope>
+        <name>code</name>
+      </member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

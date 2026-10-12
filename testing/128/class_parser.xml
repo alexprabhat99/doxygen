@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="" xml:lang="en-US">
+  <compounddef id="class_parser" kind="class" language="C++" prot="public">
+    <compoundname>Parser</compoundname>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_parser_1aee04a34090962bb0778faf77c91f04a6" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool Parser::plain</definition>
+        <argsstring>()</argsstring>
+        <name>plain</name>
+        <qualifiedname>Parser::plain</qualifiedname>
+        <briefdescription>
+          <para>nodiscard without a reason </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="128_nodiscard_reason.cpp" line="17" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="class_parser_1a7578ad19b4d1a9a11e5e62fea5127e62" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool Parser::parse</definition>
+        <argsstring>()</argsstring>
+        <name>parse</name>
+        <qualifiedname>Parser::parse</qualifiedname>
+        <briefdescription>
+          <para>nodiscard with a reason </para>
+        </briefdescription>
+        <detaileddescription>
+          <para>
+            <simplesect kind="par">
+              <title>nodiscard</title>
+              <para>
+                <parblock>
+                  <para>check the result for parse errors </para>
+                </parblock>
+              </para>
+            </simplesect>
+          </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="128_nodiscard_reason.cpp" line="21" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="class_parser_1a6a119bf7cf76270816616d8ce524671b" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>char *</type>
+        <definition>char * Parser::undocumentedAlloc</definition>
+        <argsstring>()</argsstring>
+        <name>undocumentedAlloc</name>
+        <qualifiedname>Parser::undocumentedAlloc</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+          <para>
+            <simplesect kind="par">
+              <title>nodiscard</title>
+              <para>
+                <parblock>
+                  <para>returned <emphasis>buffer</emphasis> must be freed by the caller </para>
+                </parblock>
+              </para>
+            </simplesect>
+          </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="128_nodiscard_reason.cpp" line="24" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="class_parser_1a81334f2890d7042131541b53e2ec8cd3" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int Parser::count</definition>
+        <argsstring>()</argsstring>
+        <name>count</name>
+        <qualifiedname>Parser::count</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+          <para>Combined with other attributes in one list <simplesect kind="par"><title>nodiscard</title><para><parblock><para>the <computeroutput><ref refid="class_parser_1a81334f2890d7042131541b53e2ec8cd3" kindref="member">count</ref></computeroutput> is needed </para></parblock></para></simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="128_nodiscard_reason.cpp" line="28" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="class_parser_1af018b4be6c29b9c576d7612afff5a905" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool Parser::oldParse</definition>
+        <argsstring>()</argsstring>
+        <name>oldParse</name>
+        <qualifiedname>Parser::oldParse</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+          <para>nodiscard reason followed by a deprecated reason in a separate list <simplesect kind="par"><title>nodiscard</title><para><parblock><para>needed for later </para></parblock></para></simplesect>
+</para>
+          <para>
+            <xrefsect id="deprecated_1_deprecated000001">
+              <xreftitle>Deprecated</xreftitle>
+              <xrefdescription>
+                <para>Use <ref refid="class_parser_1a7578ad19b4d1a9a11e5e62fea5127e62" kindref="member">parse()</ref> instead</para>
+              </xrefdescription>
+            </xrefsect>
+          </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="128_nodiscard_reason.cpp" line="32" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="class_parser_1a3260e322e141055d4a6e0cf3a1dd189c" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int Parser::oldCount</definition>
+        <argsstring>()</argsstring>
+        <name>oldCount</name>
+        <qualifiedname>Parser::oldCount</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+          <para>deprecated reason followed by a nodiscard reason in a separate list  <xrefsect id="deprecated_1_deprecated000002"><xreftitle>Deprecated</xreftitle><xrefdescription><para>Use <ref refid="class_parser_1a81334f2890d7042131541b53e2ec8cd3" kindref="member">count()</ref> instead</para></xrefdescription></xrefsect><simplesect kind="par"><title>nodiscard</title><para><parblock><para>needed for later </para></parblock></para></simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="128_nodiscard_reason.cpp" line="36" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="class_parser_1a0aaad9acda125090f2f5d7bba6d527ac" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int Parser::after</definition>
+        <argsstring>()</argsstring>
+        <name>after</name>
+        <qualifiedname>Parser::after</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+          <para>
+            <simplesect kind="par">
+              <title>nodiscard</title>
+              <para>
+                <parblock>
+                  <para>comment after the attribute </para>
+                </parblock>
+              </para>
+            </simplesect>
+          </para>
+          <para>Brief description after the attribute.</para>
+          <para>More details. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="128_nodiscard_reason.cpp" line="43" column="9"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+      <para>A parser. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="128_nodiscard_reason.cpp" line="13" column="1" bodyfile="128_nodiscard_reason.cpp" bodystart="13" bodyend="44"/>
+    <listofallmembers>
+      <member refid="class_parser_1a0aaad9acda125090f2f5d7bba6d527ac" prot="public" virt="non-virtual">
+        <scope>Parser</scope>
+        <name>after</name>
+      </member>
+      <member refid="class_parser_1a81334f2890d7042131541b53e2ec8cd3" prot="public" virt="non-virtual">
+        <scope>Parser</scope>
+        <name>count</name>
+      </member>
+      <member refid="class_parser_1a3260e322e141055d4a6e0cf3a1dd189c" prot="public" virt="non-virtual">
+        <scope>Parser</scope>
+        <name>oldCount</name>
+      </member>
+      <member refid="class_parser_1af018b4be6c29b9c576d7612afff5a905" prot="public" virt="non-virtual">
+        <scope>Parser</scope>
+        <name>oldParse</name>
+      </member>
+      <member refid="class_parser_1a7578ad19b4d1a9a11e5e62fea5127e62" prot="public" virt="non-virtual">
+        <scope>Parser</scope>
+        <name>parse</name>
+      </member>
+      <member refid="class_parser_1aee04a34090962bb0778faf77c91f04a6" prot="public" virt="non-virtual">
+        <scope>Parser</scope>
+        <name>plain</name>
+      </member>
+      <member refid="class_parser_1a6a119bf7cf76270816616d8ce524671b" prot="public" virt="non-virtual">
+        <scope>Parser</scope>
+        <name>undocumentedAlloc</name>
+      </member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>
